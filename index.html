@@ -1,289 +1,158 @@
 <!doctype html>
 <html lang="ro">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hourly · Ziua ta, banii tăi și obiceiurile tale, într-o singură aplicație</title>
-  <meta name="description" content="Hourly: planifică-ți ziua, vezi unde se duc banii și construiește obiceiuri care rămân. Pentru iPhone, din ianuarie.">
-  <meta name="google-site-verification" content="pDZNBuZ_cTgJhWx5tZM5U-pFfQk_uCo43tDpwjxQmqw">
-  <meta name="theme-color" content="#0B1236">
-  <meta property="og:title" content="Hourly · Din haos la control">
-  <meta property="og:description" content="Ziua ta, banii tăi și obiceiurile tale, într-o singură aplicație calmă și privată. Pentru iPhone.">
-  <meta property="og:image" content="assets/icon.png">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <script>
-    // Light or dark before the first paint (saved choice, else the system setting).
-    (function () { var t = localStorage.getItem("hourly.theme"); if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = t; })();
-  </script>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="pDZNBuZ_cTgJhWx5tZM5U-pFfQk_uCo43tDpwjxQmqw">
+<meta name="theme-color" content="#FAFAFD">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("hourly.theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<title>Hourly · Planificator, buget și obiceiuri pentru iPhone</title>
+<meta name="description" content="Hourly: planifică-ți ziua, vezi unde se duc banii și construiește obiceiuri care rămân. Pentru iPhone, din ianuarie.">
+<meta property="og:title" content="Hourly · Din haos, la control.">
+<meta property="og:description" content="Ziua, banii și obiceiurile tale, într-o singură aplicație calmă și privată.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Background: glow, grain and the particle canvas (chaos → hourglass → phone) -->
-  <div class="backdrop" aria-hidden="true">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="glow glow-c"></div>
+<a class="skip" href="#main" data-i18n="a11y.skip">Sari la conținut</a>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="Hourly"><img src="assets/icon.png" alt="" width="36" height="36"></a>
+  <nav class="links" aria-label="Meniu">
+    <a href="#module" data-i18n="nav.modules">Module</a>
+    <a href="#mai-mult" data-i18n="nav.more">Funcții</a>
+    <a href="#planuri" data-i18n="nav.plans">Premium</a>
+    <a href="#cum" data-i18n="nav.how">Cum începi</a>
+  </nav>
+  <div class="top-right">
+    <button class="theme" id="themeBtn" type="button" aria-label="Temă luminoasă sau întunecată">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <button class="lang" id="lang" type="button" aria-label="Limba">RO</button>
+    <a class="pill dark" id="navCta" href="#descarca"><span data-i18n="nav.cta">App Store · ianuarie</span> <i>→</i></a>
   </div>
-  <canvas id="particles" aria-hidden="true"></canvas>
+</header>
 
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Hourly">
-      <img src="assets/icon.png" alt="" width="34" height="34">
-      <span>Hourly</span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#story" data-i18n="nav.how">Cum funcționează</a>
-      <a href="#features" data-i18n="nav.features">Funcții</a>
-      <a href="#privacy" data-i18n="nav.privacy">Confidențialitate</a>
-      <a href="#pricing" data-i18n="nav.pricing">Prețuri</a>
-      <a href="#support" data-i18n="nav.support">Suport</a>
-    </nav>
-    <div class="nav-right">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Light or dark theme">
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-      </button>
-      <div class="lang" role="group" aria-label="Language">
-        <button data-lang="ro" aria-pressed="true">RO</button>
-        <button data-lang="en" aria-pressed="false">EN</button>
-        <button data-lang="ru" aria-pressed="false">RU</button>
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="hero-dots" aria-hidden="true"></div>
+  <p class="clock" aria-hidden="true"><span data-i18n="hero.place">Galați</span> · <span id="clock">--</span></p>
+  <div class="hero-inner">
+    <p class="kicker" data-i18n="hero.kicker">Hourly, aplicația pentru iPhone:</p>
+    <h1 class="title split-lines" data-i18n-lines="hero.title">Din haos,
+la control.</h1>
+    <div class="rule"></div>
+    <div class="hero-foot">
+      <p class="mono lead" data-i18n="hero.lead">Planifică-ți ziua, vezi unde se duc banii și construiește obiceiuri care rămân. Totul într-o singură aplicație, calmă și privată.</p>
+      <div class="hero-ctas">
+        <a class="pill dark" id="heroCta" href="#descarca"><span data-i18n="hero.cta">Pe App Store în ianuarie</span> <i>→</i></a>
+        <a class="pill ghost" href="#module" data-i18n="hero.secondary">Vezi aplicația</a>
       </div>
-      <a class="btn btn-small store-link" href="#download" data-i18n="nav.cta">Descarcă</a>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main id="top">
-    <!-- 1. HERO: the chaos of the day (papers, receipts, calendars) turns into Hourly -->
-    <section class="hero" id="hero">
-      <div class="chaos" id="chaos" aria-hidden="true"></div>
+<!-- MODULES: one full screen per module -->
+<section class="modules" id="module" aria-labelledby="module-h">
+  <h2 id="module-h" class="sr" data-i18n="nav.modules">Module</h2>
+  <!-- panels are generated by js/main.js from the texts in js/i18n.js -->
+</section>
 
-      <div class="hero-copy">
-        <p class="eyebrow reveal" data-i18n="hero.eyebrow">Ziua · Banii · Obiceiurile</p>
-        <h1 class="split" data-i18n="hero.title">Din haos la control.</h1>
-        <p class="lead reveal" data-i18n="hero.lead">Planifică-ți ziua, vezi unde se duc banii și construiește obiceiuri care rămân. Totul într-o singură aplicație, calmă și privată.</p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-primary store-link" href="#download">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.9-1.4-.2-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
-            <span data-i18n="hero.cta">Pe App Store în ianuarie</span>
-          </a>
-          <a class="btn btn-ghost" href="#story" data-i18n="hero.secondary">Vezi cum funcționează</a>
-        </div>
-        <p class="meta reveal" data-i18n="hero.meta">Gratuit · iPhone · 7 limbi</p>
-      </div>
+<!-- MORE FEATURES -->
+<section class="band more" id="mai-mult" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 id="more-h" class="h2 reveal" data-i18n="more.title">Și mai multe</h2>
+    <ul class="rows" id="moreRows"></ul>
+  </div>
+  <div class="hover-preview" aria-hidden="true"><div class="hp-card"><img alt=""><b></b></div></div>
+</section>
 
-      <div class="hero-stage" id="heroStage">
-        <div class="phone phone-hero" id="heroPhone">
-          <div class="phone-frame">
-            <div class="island"></div>
-            <img class="screen" data-screen="02-today" src="assets/screens/ro/02-today.jpg" alt="Ecranul Azi din Hourly">
-            <div class="glare"></div>
-          </div>
-        </div>
-        <div class="float-card fc-1 panel">
-          <span class="dot dot-indigo"></span>
-          <div><b data-i18n="cards.task">Raport trimestrial</b><small data-i18n="cards.taskTime">09:00 · 90 min</small></div>
-        </div>
-        <div class="float-card fc-2 panel">
-          <div class="ring" style="--p:72"><span>72%</span></div>
-          <div><b data-i18n="cards.budget">Buget lunar</b><small data-i18n="cards.budgetLeft">831,61 RON rămași</small></div>
-        </div>
-        <div class="float-card fc-3 panel">
-          <span class="flame">🔥</span>
-          <div><b data-i18n="cards.habit">Bea 2 L de apă</b><small data-i18n="cards.streak">Serie de 8 zile</small></div>
-        </div>
-      </div>
+<!-- STATEMENT -->
+<section class="band statement">
+  <div class="wrap">
+    <p class="words" data-i18n-words="statement">O aplicație nu trebuie doar să arate bine. Trebuie să-ți facă ziua mai ușoară.</p>
+  </div>
+</section>
 
-      <a class="scroll-hint" href="#story" aria-label="Scroll"><span></span></a>
-    </section>
+<!-- PLANS: stacked 3D cards -->
+<section class="band plans-intro" id="planuri" aria-labelledby="plans-h">
+  <div class="wrap">
+    <h2 id="plans-h" class="h1 reveal" data-i18n="plans.title">Gratuit și Premium</h2>
+    <p class="lead-l reveal" data-i18n="plans.lead">Începi gratuit, fără card. Premium adaugă putere, nu îți ia ce ai deja.</p>
+  </div>
+</section>
+<section class="stack" id="stack" aria-label="Planuri">
+  <div class="stack-pin">
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+<p class="mono plans-note wrap" data-i18n="plans.note">În App Store, prețul apare în moneda țării tale. Abonamentul se reînnoiește automat dacă nu îl anulezi cu cel puțin 24 de ore înainte de sfârșitul perioadei.</p>
 
-    <!-- 2. STORY: one phone, turning in 3D, while the day comes together (like the ad) -->
-    <section class="story" id="story">
-      <div class="story-sticky">
-        <div class="story-text">
-          <div class="step" data-step="0">
-            <p class="eyebrow" data-i18n="story.0.eyebrow">Planificator</p>
-            <h2 data-i18n="story.0.title">Planifică-ți ziua.</h2>
-            <p data-i18n="story.0.text">Sarcini, priorități și programul zilei, pe zi, săptămână, lună sau tot anul. Cu mementouri exact când ai nevoie.</p>
-          </div>
-          <div class="step" data-step="1">
-            <p class="eyebrow" data-i18n="story.1.eyebrow">Finanțe</p>
-            <h2 data-i18n="story.1.title">Vezi unde se duc banii.</h2>
-            <p data-i18n="story.1.text">Venituri, cheltuieli și bugete pe categorii, în moneda ta. Hourly te anunță înainte să depășești bugetul.</p>
-          </div>
-          <div class="step" data-step="2">
-            <p class="eyebrow" data-i18n="story.2.eyebrow">Obiceiuri</p>
-            <h2 data-i18n="story.2.title">Un obicei. Apoi încă unul.</h2>
-            <p data-i18n="story.2.text">Bifează în fiecare zi și privește cum crește seria. Mici pași, care chiar rămân.</p>
-          </div>
-          <div class="step" data-step="3">
-            <p class="eyebrow" data-i18n="story.3.eyebrow">Hourly</p>
-            <h2 data-i18n="story.3.title">Totul, într-un singur loc.</h2>
-            <p data-i18n="story.3.text">Ziua ta, banii tăi și obiceiurile tale, pe un singur ecran. Sincronizate gratuit cu contul tău.</p>
-          </div>
-        </div>
+<!-- HOW -->
+<section class="band how" id="cum" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h" class="h2 reveal" data-i18n="how.title">Cum începi</h2>
+    <p class="words dim" data-i18n-words="how.lead">Două minute până la prima zi organizată. Fără tabele și fără setări complicate.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
 
-        <div class="story-stage">
-          <div class="phone phone-story" id="storyPhone">
-            <div class="phone-frame">
-              <div class="island"></div>
-              <img class="screen" data-step-screen="0" data-screen="03-planner-day" src="assets/screens/ro/03-planner-day.jpg" alt="">
-              <img class="screen" data-step-screen="1" data-screen="06-finance" src="assets/screens/ro/06-finance.jpg" alt="">
-              <img class="screen" data-step-screen="2" data-screen="08-habits" src="assets/screens/ro/08-habits.jpg" alt="">
-              <img class="screen" data-step-screen="3" data-screen="02-today" src="assets/screens/ro/02-today.jpg" alt="">
-              <div class="glare"></div>
-            </div>
-          </div>
-          <!-- Finance step: a card with 3D bars, beside the phone -->
-          <div class="side-card side-right panel" id="bars3d" aria-hidden="true">
-            <b data-i18n="cards.chart">Venituri vs cheltuieli</b>
-            <div class="bars"><i style="--h:46"></i><i style="--h:70"></i><i style="--h:38"></i><i style="--h:88"></i><i style="--h:56"></i><i style="--h:64"></i></div>
-          </div>
-          <!-- Habits step: a week of check-ins, beside the phone -->
-          <div class="side-card side-left panel" id="checks" aria-hidden="true">
-            <b data-i18n="cards.week">Ultimele 7 zile</b>
-            <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <!-- Cards that gather around the phone (last step) -->
-          <div class="orbit" id="orbit" aria-hidden="true">
-            <div class="panel orbit-card oc-1"><b data-i18n="cards.task">Raport trimestrial</b><small data-i18n="cards.taskTime">09:00 · 90 min</small></div>
-            <div class="panel orbit-card oc-2"><b data-i18n="cards.budget">Buget lunar</b><small data-i18n="cards.budgetLeft">831,61 RON rămași</small></div>
-            <div class="panel orbit-card oc-3"><b data-i18n="cards.habit">Bea 2 L de apă</b><small data-i18n="cards.streak">Serie de 8 zile</small></div>
-            <div class="panel orbit-card oc-4"><b data-i18n="cards.run">Alergat 5 km</b><small data-i18n="cards.runTime">18:30</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- CONTACT -->
+<section class="band contact" id="descarca" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contact-h" class="h2 split-lines" data-i18n-lines="contact.title">Ai o întrebare?
+Scrie-ne.</h2>
+      <p class="words dim small" data-i18n-words="contact.text">Răspundem de obicei în 1–2 zile lucrătoare.</p>
+      <p class="mono contact-mail"><a href="mailto:support.hourly.app@gmail.com">support.hourly.app@gmail.com</a></p>
+      <p class="mono soon" id="soon" data-i18n="contact.soon">Hourly ajunge pe App Store în ianuarie.</p>
+    </div>
+    <form class="ask" id="ask" onsubmit="return false">
+      <div class="ask-bar"><span></span></div>
+      <p class="ask-q" data-i18n="contact.q">Despre ce e vorba?</p>
+      <div class="chips" id="chips" role="group"></div>
+      <a class="pill dark" id="askSend" href="mailto:support.hourly.app@gmail.com"><span data-i18n="contact.send">Scrie un email</span> <i>→</i></a>
+      <p class="mono tiny" data-i18n="contact.note">Ștergerea contului: Setări → Cont → Șterge contul, direct în aplicație.</p>
+    </form>
+  </div>
+</section>
 
-    <!-- 3. FEATURES: glass cards that tilt in 3D -->
-    <section class="features" id="features">
-      <div class="section-head">
-        <p class="eyebrow reveal" data-i18n="features.eyebrow">Tot ce ai nevoie</p>
-        <h2 class="split" data-i18n="features.title">O aplicație. Toată viața ta.</h2>
-      </div>
-      <div class="grid">
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></div><h3 data-i18n="f.planner.t">Planificator</h3><p data-i18n="f.planner.d">Zi, săptămână, lună și tot anul dintr-o privire. Sarcini repetate și programul zilei.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><h3 data-i18n="f.finance.t">Finanțe și bugete</h3><p data-i18n="f.finance.d">Cheltuieli pe categorii, bugete cu alerte și orice monedă, convertită automat.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.2-4.6.3 1.7 1.2 2.6 2.3 2.9C10.8 8.6 11 5.6 12 3z"/></svg></div><h3 data-i18n="f.habits.t">Obiceiuri</h3><p data-i18n="f.habits.d">Serii, mementouri și bife de mai multe ori pe zi. Direct și din widget.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M16 5h3v3"/></svg></div><h3 data-i18n="f.goals.t">Obiective și proiecte</h3><p data-i18n="f.goals.d">Etape, progres și termene, ca visurile mari să devină pași mici.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></svg></div><h3 data-i18n="f.subs.t">Abonamente</h3><p data-i18n="f.subs.d">Netflix, Spotify, sala: cât te costă pe an și plata trecută singură la cheltuieli.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3.2 3-5 5.5-5s4.9 1.8 5.5 5M14 14.6c2.6-.5 5.4 1 6 4.4"/></svg></div><h3 data-i18n="f.shared.t">Buget comun</h3><p data-i18n="f.shared.d">Cheltuieli împreună cu partenerul sau familia, cine cui datorează, live.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg></div><h3 data-i18n="f.forecast.t">Previziunea lunii</h3><p data-i18n="f.forecast.d">„La ritmul ăsta, vei cheltui…” Afli din timp, nu la sfârșitul lunii.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></div><h3 data-i18n="f.mood.t">Starea ta</h3><p data-i18n="f.mood.d">O reflecție scurtă pe zi și un raport frumos în fiecare duminică.</p></article>
-        <article class="tile panel tilt reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.8 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></svg></div><h3 data-i18n="f.themes.t">Teme și widgeturi</h3><p data-i18n="f.themes.d">Rubin, Violet, Junglă, Onix, cu iconița în aceeași culoare. Widgeturi și ecran blocat.</p></article>
-      </div>
-    </section>
+</main>
 
-    <!-- 4. SCREENS: a 3D carousel of the app -->
-    <section class="gallery" id="gallery">
-      <div class="section-head">
-        <p class="eyebrow reveal" data-i18n="gallery.eyebrow">Arată bine. Merge și mai bine.</p>
-        <h2 class="split" data-i18n="gallery.title">Fiecare ecran, gândit până la detaliu.</h2>
-      </div>
-      <div class="fan" id="fan" aria-hidden="true">
-        <div class="fan-phone phone" data-i="-2"><div class="phone-frame"><img class="screen" data-screen="05-planner-month" src="assets/screens/ro/05-planner-month.jpg" alt="" loading="lazy"></div></div>
-        <div class="fan-phone phone" data-i="-1"><div class="phone-frame"><img class="screen" data-screen="06-finance" src="assets/screens/ro/06-finance.jpg" alt="" loading="lazy"></div></div>
-        <div class="fan-phone phone" data-i="0"><div class="phone-frame"><div class="island"></div><img class="screen" data-screen="02-today" src="assets/screens/ro/02-today.jpg" alt="" loading="lazy"><div class="glare"></div></div></div>
-        <div class="fan-phone phone" data-i="1"><div class="phone-frame"><img class="screen" data-screen="08-habits" src="assets/screens/ro/08-habits.jpg" alt="" loading="lazy"></div></div>
-        <div class="fan-phone phone" data-i="2"><div class="phone-frame"><img class="screen" data-screen="09-goals" src="assets/screens/ro/09-goals.jpg" alt="" loading="lazy"></div></div>
-      </div>
-    </section>
+<!-- FOOTER: physics pills -->
+<footer class="foot" id="foot">
+  <div class="foot-glow" aria-hidden="true"></div>
+  <div class="pills-world" id="pillsWorld" aria-hidden="true"></div>
+  <h2 class="foot-title split-lines" data-i18n-lines="footer.title">Viața ta.
+Timpul tău.
+Controlul tău.</h2>
+  <div class="foot-bar mono">
+    <span>© 2026 Hourly</span>
+    <span class="foot-links">
+      <a href="politica-de-confidentialitate.html" data-legal="privacy" data-i18n="footer.privacy">Confidențialitate</a> ·
+      <a href="termeni.html" data-legal="terms" data-i18n="footer.terms">Termeni</a> ·
+      <a href="mailto:support.hourly.app@gmail.com" data-i18n="footer.support">Suport</a>
+    </span>
+    <span data-i18n="footer.made">Făcut cu grijă în Galați</span>
+  </div>
+</footer>
 
-    <!-- 5. PRIVACY -->
-    <section class="privacy" id="privacy">
-      <div class="privacy-card panel reveal">
-        <div class="shield" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13L32 4z" fill="url(#g)"/><path d="m22 32 7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E96FF"/><stop offset="1" stop-color="#5B65DC"/></linearGradient></defs></svg>
-        </div>
-        <div>
-          <p class="eyebrow" data-i18n="privacy.eyebrow">Confidențialitate</p>
-          <h2 class="split" data-i18n="privacy.title">Datele tale rămân ale tale.</h2>
-          <ul class="checks-list">
-            <li data-i18n="privacy.1">Fără urmărire și fără vânzare de date. Reclamele, doar dacă alegi să vezi una, nu sunt niciodată personalizate.</li>
-            <li data-i18n="privacy.2">Sincronizare gratuită cu contul tău: datele nu se pierd la reinstalare sau pe un telefon nou. Doar contul tău le poate citi.</li>
-            <li data-i18n="privacy.3">Poți folosi Hourly și fără cont, cu totul doar pe iPhone. Plus blocare cu Face ID și copii de siguranță criptate.</li>
-            <li data-i18n="privacy.4">Conectarea cu Google sau Apple: Hourly primește doar numele și adresa de email, ca să-ți creeze contul. Nu citim e-mailurile, contactele sau alte date din contul tău.</li>
-          </ul>
-          <div class="privacy-links">
-            <a class="btn btn-ghost" data-legal="privacy" href="politica-de-confidentialitate.html" data-i18n="privacy.read">Politica de confidențialitate</a>
-            <a class="btn btn-ghost" data-legal="terms" href="termeni.html" data-i18n="privacy.terms">Termeni și condiții</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. PRICING -->
-    <section class="pricing" id="pricing">
-      <div class="section-head">
-        <p class="eyebrow reveal" data-i18n="pricing.eyebrow">Prețuri</p>
-        <h2 class="split" data-i18n="pricing.title">Începe gratuit. Crește cu Premium.</h2>
-      </div>
-      <div class="plans">
-        <article class="plan panel tilt reveal">
-          <h3 data-i18n="plan.free.t">Gratuit</h3>
-          <p class="price"><b>0 €</b></p>
-          <ul>
-            <li data-i18n="plan.free.1">Planificare pentru săptămâna și luna curentă</li>
-            <li data-i18n="plan.free.2">Finanțele lunii curente</li>
-            <li data-i18n="plan.free.3">3 obiceiuri și 3 obiective active</li>
-            <li data-i18n="plan.free.4">Sincronizare gratuită cu contul</li>
-            <li data-i18n="plan.free.5">Widgeturi și starea ta</li>
-          </ul>
-        </article>
-        <article class="plan plan-premium panel tilt reveal">
-          <span class="badge" data-i18n="plan.premium.badge">7 zile gratuit</span>
-          <h3>Premium</h3>
-          <p class="price"><b>14,99 €</b><span data-i18n="plan.premium.year">/ an</span></p>
-          <p class="price-alt" data-i18n="plan.premium.month">sau 1,99 € / lună</p>
-          <ul>
-            <li data-i18n="plan.premium.1">Planifică orice săptămână sau lună, cu sarcini repetate</li>
-            <li data-i18n="plan.premium.2">Istoricul financiar complet și analize</li>
-            <li data-i18n="plan.premium.3">Obiceiuri și obiective nelimitate</li>
-            <li data-i18n="plan.premium.4">Abonamente, previziunea bugetului, buget comun</li>
-            <li data-i18n="plan.premium.5">Widgeturi Premium și teme de culoare</li>
-          </ul>
-        </article>
-      </div>
-      <p class="fineprint reveal" data-i18n="pricing.note">În App Store, prețul apare în moneda țării tale. Abonamentul se reînnoiește automat dacă nu îl anulezi cu cel puțin 24 de ore înainte.</p>
-    </section>
-
-    <!-- 7. SUPPORT -->
-    <section class="support" id="support">
-      <div class="support-card panel reveal">
-        <div>
-          <p class="eyebrow" data-i18n="support.eyebrow">Suport</p>
-          <h2 data-i18n="support.title">Ai o întrebare? Scrie-ne.</h2>
-          <p data-i18n="support.text">Răspundem de obicei în 1–2 zile lucrătoare. Pentru ștergerea contului: Setări → Cont → Șterge contul, direct în aplicație.</p>
-        </div>
-        <a class="btn btn-primary" href="mailto:support.hourly.app@gmail.com">support.hourly.app@gmail.com</a>
-      </div>
-    </section>
-
-    <!-- 8. FINALE: the glowing arc and the icon, like the end of the ad -->
-    <section class="finale" id="download">
-      <div class="arc" aria-hidden="true"></div>
-      <img class="finale-icon" src="assets/icon.png" alt="Hourly" width="200" height="200">
-      <p class="tagline">YOUR LIFE. YOUR TIME. YOUR CONTROL.</p>
-      <p class="tagline-local" data-i18n="finale.tagline">Viața ta. Timpul tău. Controlul tău.</p>
-      <a class="btn btn-primary store-link" href="#download">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.9-1.4-.2-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
-        <span data-i18n="hero.cta">Pe App Store în ianuarie</span>
-      </a>
-      <p class="meta" data-i18n="finale.soon">Ne vedem în ianuarie.</p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-brand"><img src="assets/icon.png" alt="" width="28" height="28"><span>Hourly</span></div>
-    <nav>
-      <a data-i18n="footer.privacy" data-legal="privacy" href="politica-de-confidentialitate.html">Confidențialitate</a>
-      <a data-i18n="footer.terms" data-legal="terms" href="termeni.html">Termeni</a>
-      <a data-i18n="footer.support" href="#support">Suport</a>
-    </nav>
-    <p>© 2026 Daniel Vatamaniuc · <span data-i18n="footer.made">Făcut cu grijă în Galați</span></p>
-  </footer>
-
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
+<script src="js/i18n.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/matter.min.js" defer></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/wave.js"></script>
 </body>
 </html>
