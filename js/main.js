@@ -114,7 +114,6 @@
   }
 
   /* ---------- more rows, cards, steps, chips ---------- */
-  const MORE_IMG = ["05-planner-month", "10-projects", null, null, null, null, null, null];
   const rowsEl = $("#moreRows"), cardsEl = $("#cards"), stepsEl = $("#steps"), chipsEl = $("#chips");
   let chosen = 0;
 
@@ -175,25 +174,6 @@
     $$(".chip", chipsEl).forEach((c, i) => c.setAttribute("aria-pressed", String(i === chosen)));
     updateMail();
   });
-
-  /* ---------- hover preview on the rows ---------- */
-  const hp = $(".hover-preview"), hpImg = $(".hp-card img", hp), hpTxt = $(".hp-card b", hp);
-  if (finePointer) {
-    const xTo = gsap.quickTo(hp, "x", { duration: 0.5, ease: "power3" });
-    const yTo = gsap.quickTo(hp, "y", { duration: 0.5, ease: "power3" });
-    const rTo = gsap.quickTo(hp, "rotation", { duration: 0.6, ease: "power3" });
-    let lastX = 0;
-    rowsEl.addEventListener("mousemove", (e) => { xTo(e.clientX + 140); yTo(e.clientY); rTo(gsap.utils.clamp(-12, 12, (e.clientX - lastX) * 0.8)); lastX = e.clientX; });
-    rowsEl.addEventListener("mouseover", (e) => {
-      const li = e.target.closest("li");
-      if (!li) return;
-      const i = +li.dataset.i, img = MORE_IMG[i];
-      if (img) hpImg.src = `assets/${theme === "dark" ? "screens" : "screens-light"}/${lang === "ro" ? "ro" : "en"}/${img}.jpg`; else hpImg.removeAttribute("src");
-      hpTxt.textContent = li.querySelector("b").textContent;
-      hp.classList.add("on");
-    });
-    rowsEl.addEventListener("mouseleave", () => hp.classList.remove("on"));
-  }
 
   /* ---------- clock ---------- */
   const clockEl = $("#clock");
