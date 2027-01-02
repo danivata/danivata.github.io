@@ -75,6 +75,7 @@
       <p class="eyebrow"><i></i>${esc(s.tag)}</p><h3>${esc(s.title)}</h3>
       <div class="two"><p>${esc(s.a)}</p><p>${esc(s.b)}</p></div>
       <div class="cards3">${s.cards.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div></article>`).join("");
+    $("#priceList").innerHTML = get("price.list").map((x) => `<li>${esc(x)}</li>`).join("");
     $("#specs").innerHTML = get("pocket.specs").map((s) => `<li>${esc(s)}</li>`).join("");
     $("#bento").innerHTML = get("depth.cards").map(([n, k], i) => { const d = DEPTH[i] || {}; return `<div class="bx ${d.cls || ""}">${d.img ? `<img alt="" src="${screen(d.img, true)}">` : ""}<p class="n">${esc(n)}</p><p class="k">${esc(k)}</p></div>`; }).join("");
     $("#tl").innerHTML = get("timeline.items").map(([b, p], i) => `<li class="${i === 0 ? "done" : ""}"><b>${esc(b)}</b><p>${esc(p)}</p></li>`).join("");
