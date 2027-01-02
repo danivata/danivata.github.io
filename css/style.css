@@ -279,6 +279,22 @@ button { cursor: pointer; }
   .tl ol { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
   .faq { grid-template-columns: 1fr; }
   .menu-card { grid-template-columns: 1fr; }
+  /* tighter spacing on phones: no large empty areas */
+  .statement { min-height: calc(92vw + 60px); padding: 40px 0; }
+  .band { padding-top: 90px; }
+  .split { padding-top: 80px; }
+  .feat { height: 360vh; }
+  .choice { padding: 70px 20px 50px; }
+  .choice-stage { height: 44vh; margin: 28px auto 20px; }
+  .pocket { padding-top: 50px; }
+  .pocket-card { min-height: 0; padding: 40px 22px; gap: 22px; }
+  .price { padding: 60px var(--pad) 20px; }
+  .depth { padding: 60px var(--pad) 40px; }
+  .depth .h2 { margin-bottom: 26px; }
+  .timeline { padding: 20px var(--pad) 50px; }
+  .tl { margin-top: 30px; }
+  .faq { padding: 10px var(--pad) 50px; gap: 14px; }
+  .contact-card { min-height: 0; padding: 56px 20px 100px; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .feat { height: auto; }
