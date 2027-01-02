@@ -34,7 +34,7 @@ button { cursor: pointer; }
 .center { text-align: center; justify-content: center; }
 .eyebrow { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 16px; }
 .eyebrow i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); display: inline-block; }
-.lines .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.lines .ln { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.2em; }
 .lines .ln > span { display: inline-block; will-change: transform; }
 .h-hero { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 3.9vw, 60px); line-height: 1.02; letter-spacing: -.035em; }
 .h2 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 4vw, 60px); line-height: 1.04; letter-spacing: -.035em; }
