@@ -5,47 +5,44 @@
 <link rel="canonical" href="https://danivata.github.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="pDZNBuZ_cTgJhWx5tZM5U-pFfQk_uCo43tDpwjxQmqw">
-<meta name="theme-color" content="#EEF0F6">
+<meta name="theme-color" content="#EEF5F8">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem("hourly.theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
-<title>Hourly · Ziua, banii și obiceiurile tale, într-un singur loc</title>
-<meta name="description" content="Hourly: planifică-ți ziua, vezi unde se duc banii și construiește obiceiuri care rămân. Pentru iPhone, din ianuarie.">
-<meta property="og:title" content="Hourly · Ziua, banii și obiceiurile, într-un singur loc">
-<meta property="og:image" content="assets/icon.png">
+<title>Danivata Studios · Daniel Vatamaniuc</title>
+<meta name="description" content="Danivata Studios: aplicații iOS, site-uri și design de Daniel Vatamaniuc, dezvoltator independent pentru ecosistemul Apple, din Galați, România.">
+<meta property="og:title" content="Danivata Studios · Daniel Vatamaniuc">
+<meta property="og:image" content="assets/ds-logo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=9208ff56">
+<link rel="stylesheet" href="css/style.css?v=0cca5933">
 </head>
 <body class="is-loading">
 
-<!-- preloader -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-mid"><img src="assets/icon.png" alt="" width="44" height="44"><div class="loader-bar"><span></span></div></div>
-  <div class="giant loader-giant">hourly</div>
+  <div class="loader-mid"><img src="assets/ds-mark.png" alt="" width="52" height="52"><div class="loader-bar"><span></span></div></div>
+  <div class="giant loader-giant">danivata</div>
 </div>
 
-<!-- top bar -->
 <header class="bar" id="bar">
-  <a class="brand" href="#top" aria-label="Hourly"><img src="assets/icon.png" alt="" width="30" height="30"><span>hourly</span></a>
+  <a class="brand" href="#top" aria-label="Danivata Studios"><img src="assets/ds-mark.png" alt="" width="34" height="34"><span>Danivata Studios</span></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><i class="burger"><b></b><b></b></i><span data-t="nav.menu">Meniu</span></button>
-  <a class="cta" id="barCta" href="#pret"><i>+</i><span data-t="nav.cta">App Store · ianuarie</span></a>
+  <a class="cta" href="#contact"><i>+</i><span data-t="nav.cta">Contact</span></a>
 </header>
 
 <nav class="menu" id="menu" aria-label="Meniu" hidden>
   <div class="menu-card">
     <div class="menu-col">
-      <a href="#functii" data-t="nav.features">Funcții</a>
-      <a href="#pret" data-t="nav.premium">Premium</a>
-      <a href="#intrebari" data-t="nav.faq">Întrebări</a>
+      <a href="#proiecte" data-t="nav.projects">Proiecte</a>
+      <a href="#ce-fac" data-t="nav.work">Ce fac</a>
+      <a href="#despre" data-t="nav.about">Despre mine</a>
+      <a href="#retele" data-t="nav.social">Rețele</a>
       <a href="#contact" data-t="nav.contact">Contact</a>
     </div>
     <div class="menu-col small">
-      <p class="mono muted" data-t="nav.other">Altele</p>
-      <a href="politica-de-confidentialitate.html" data-legal="privacy" data-t="nav.privacy">Politica de confidențialitate</a>
-      <a href="termeni.html" data-legal="terms" data-t="nav.terms">Termeni și condiții</a>
+      <a class="menu-hourly" href="hourly/"><img src="hourly/assets/icon.png" alt="" width="28" height="28"><span>Hourly</span></a>
       <div class="menu-tools">
         <button type="button" class="tool" id="themeBtn"><span data-t="nav.theme">Temă</span> <b id="themeName">☀︎</b></button>
         <button type="button" class="tool" id="langBtn"><span data-t="nav.lang">Limbă</span> <b id="langName">RO</b></button>
@@ -56,144 +53,85 @@
 
 <main id="top">
 
-<!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-text">
-    <p class="eyebrow"><i></i><span data-t="hero.eyebrow">Planificator · Buget · Obiceiuri</span></p>
-    <h1 class="h-hero lines" data-lines="hero.title">Ziua, banii și obiceiurile — într-un singur loc</h1>
+    <p class="eyebrow"><i></i><span data-t="hero.eyebrow"></span></p>
+    <h1 class="h-hero lines" data-lines="hero.title">Danivata Studios</h1>
     <p class="lead" data-t="hero.lead"></p>
-    <a class="btn accent" id="heroCta" href="#pret"><span data-t="hero.cta">Pe App Store în ianuarie</span></a>
+    <div class="hero-ctas">
+      <a class="btn accent" href="#proiecte"><span data-t="hero.cta">Vezi proiectele</span></a>
+      <a class="btn ghost" href="#contact"><span data-t="hero.cta2">Scrie-mi</span></a>
+    </div>
   </div>
   <div class="hero-stage">
-    <div class="glow"></div>
-    <div class="phone hero-phone" id="heroPhone"><img data-screen="02-today" alt="Hourly – ecranul Azi"></div>
+    <div class="dial" data-ticks="60" aria-hidden="true"></div>
+    <div class="logo-tile" id="logoTile"><img src="assets/ds-logo.png" alt="Danivata Studios" width="600" height="600"></div>
   </div>
 </section>
 
-<!-- STATEMENT with clock dial -->
 <section class="statement" id="statement">
-  <div class="dial" data-ticks="60" aria-hidden="true"></div>
-  <div class="statement-inner">
-    <div class="wordmark">hourly</div>
-    <p class="h-state words" data-words="statement.text"></p>
-    <p class="small-c" data-t="statement.sub"></p>
-  </div>
+  <p class="h-state words" data-words="statement"></p>
 </section>
 
-<!-- DARK BAND -->
-<section class="band" id="band">
-  <div class="band-bg"></div>
-  <div class="band-inner">
-    <p class="band-no"><span data-t="band.no">Fără</span> <span class="rot" id="rot"></span></p>
-    <h2 class="h2 lines" data-lines="band.title"></h2>
-    <p class="band-text" data-t="band.text"></p>
-  </div>
-  <div class="tabs" id="tabs"></div>
-</section>
-<div class="strip" id="strip"></div>
-
-<!-- SPLIT: Ziua ta [phone outline] organizată -->
-<section class="split" id="functii">
-  <p class="mono label" data-t="split.label">Funcții</p>
-  <div class="split-row">
-    <span class="split-w l" data-t="split.left">Ziua ta</span>
-    <svg class="outline" viewBox="0 0 200 400" aria-hidden="true">
-      <rect class="o" x="6" y="6" width="188" height="388" rx="34"/>
-      <rect class="o" x="74" y="20" width="52" height="14" rx="7"/>
-      <rect class="o" x="24" y="56" width="152" height="70" rx="14"/>
-      <rect class="o" x="24" y="140" width="70" height="60" rx="12"/><rect class="o" x="106" y="140" width="70" height="60" rx="12"/>
-      <rect class="o" x="24" y="214" width="152" height="26" rx="8"/><rect class="o" x="24" y="250" width="152" height="26" rx="8"/><rect class="o" x="24" y="286" width="152" height="26" rx="8"/>
-      <circle class="o" cx="154" cy="352" r="16"/><rect class="o" x="24" y="340" width="100" height="24" rx="12"/>
-    </svg>
-    <span class="split-w r" data-t="split.right">organizată</span>
-  </div>
-  <p class="small-c pre" data-t="split.sub"></p>
-</section>
-
-<!-- STICKY FEATURES -->
-<section class="feat" id="feat">
-  <div class="feat-pin">
-    <div class="feat-left">
-      <div class="dial ring" data-ticks="72" aria-hidden="true"></div>
-      <div class="phone feat-phone" id="featPhone">
-        <img data-screen="03-planner-day" alt=""><img data-screen="06-finance" alt=""><img data-screen="08-habits" alt=""><img data-screen="09-goals" alt="">
+<section class="projects" id="proiecte">
+  <p class="eyebrow"><i></i><span data-t="projects.eyebrow">Proiecte</span></p>
+  <h2 class="h2 lines" data-lines="projects.title"></h2>
+  <div class="proj-grid">
+    <a class="proj hourly" href="hourly/" id="projHourly">
+      <div class="proj-info">
+        <div class="proj-head"><img src="hourly/assets/icon.png" alt="" width="56" height="56"><div><p class="mono" data-t="projects.hourly.tag"></p><h3 data-t="projects.hourly.title">Hourly</h3></div></div>
+        <p class="proj-text" data-t="projects.hourly.text"></p>
+        <p class="chips" id="hourlyChips"></p>
+        <p class="status"><i></i><span data-t="projects.hourly.status"></span></p>
+        <span class="proj-link"><span data-t="projects.hourly.link">Vezi Hourly</span> <b>→</b></span>
       </div>
+      <div class="proj-stage">
+        <div class="phone p1"><img data-screen="02-today" alt=""></div>
+        <div class="phone p2"><img data-screen="06-finance" alt=""></div>
+      </div>
+    </a>
+    <div class="proj next">
+      <p class="mono" data-t="projects.next.tag"></p>
+      <h3 data-t="projects.next.title"></h3>
+      <p class="proj-text" data-t="projects.next.text"></p>
+      <div class="next-ring" aria-hidden="true"></div>
     </div>
-    <div class="feat-right">
-      <p class="counter mono" id="counter"><b>01</b> <b>02</b> <b>03</b> <b>04</b></p>
-      <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="work" id="ce-fac">
+  <p class="eyebrow center"><i></i><span data-t="work.eyebrow">Ce fac</span></p>
+  <h2 class="h2 center lines" data-lines="work.title"></h2>
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<section class="about" id="despre">
+  <div class="about-card">
+    <div class="about-left">
+      <p class="eyebrow"><i></i><span data-t="about.eyebrow">Despre mine</span></p>
+      <h2 class="h2" data-t="about.title">Daniel Vatamaniuc</h2>
+      <p class="about-text" data-t="about.text"></p>
     </div>
+    <ol class="about-tl" id="aboutTl"></ol>
   </div>
 </section>
 
-<!-- CHOICE (dark) -->
-<section class="choice" id="choice">
-  <div class="choice-inner">
-    <h2 class="h2 lines" data-lines="choice.title"></h2>
-    <p class="mono muted-l" data-t="choice.eyebrow"></p>
-    <p class="choice-text" data-t="choice.text"></p>
-  </div>
-  <div class="choice-stage">
-    <div class="phone choice-phone a"><img data-screen="02-today" data-theme-screen="dark" alt=""></div>
-    <div class="phone choice-phone b"><img data-screen="10-projects" data-theme-screen="dark" alt=""></div>
-  </div>
-  <p class="choice-q mono" data-t="choice.q"></p>
-  <p class="choice-a" data-t="choice.a"></p>
+<section class="social" id="retele">
+  <p class="eyebrow"><i></i><span data-t="social.eyebrow">Rețele</span></p>
+  <h2 class="h2" data-t="social.title">Urmărește-mă</h2>
+  <div class="social-grid" id="socialGrid"></div>
 </section>
 
-<!-- POCKET (accent) -->
-<section class="pocket" id="pocket">
-  <div class="pocket-card" id="pocketCard">
-    <h2 class="h2 lines" data-lines="pocket.title"></h2>
-    <div class="phone pocket-phone" id="pocketPhone"><img data-screen="07-finance-budgets" data-theme-screen="dark" alt=""></div>
-    <ul class="specs" id="specs"></ul>
-  </div>
-</section>
-
-<!-- PRICE -->
-<section class="price" id="pret">
-  <div class="price-card">
-    <div class="price-left">
-      <p class="eyebrow"><i></i><span data-t="price.eyebrow">Premium</span></p>
-      <h2 class="h2 lines" data-lines="price.title"></h2>
-      <p class="price-lead"><span data-t="price.lead"></span> <b data-t="price.price"></b> <span class="muted-l" data-t="price.alt"></span></p>
-      <p class="price-text" data-t="price.text"></p>
-      <ul class="price-list" id="priceList"></ul>
-    </div>
-    <a class="circle" id="priceCta" href="#contact"><span data-t="price.btn">App Store · ianuarie</span></a>
-  </div>
-  <p class="note mono" data-t="price.note"></p>
-</section>
-
-<!-- DEPTH (bento) -->
-<section class="depth" id="depth">
-  <p class="eyebrow center"><i></i><span data-t="depth.eyebrow">Ce conține</span></p>
-  <h2 class="h2 center" data-t="depth.title">Hourly în detaliu</h2>
-  <div class="bento" id="bento"></div>
-</section>
-
-<!-- TIMELINE -->
-<section class="timeline" id="timeline">
-  <h2 class="h2" data-t="timeline.title">Drumul Hourly</h2>
-  <div class="tl"><div class="tl-line"><span></span></div><ol id="tl"></ol></div>
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="intrebari">
-  <h2 class="h2" data-t="faq.title">Întrebări</h2>
-  <div class="faq-list" id="faq"></div>
-</section>
-
-<!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="contact-card">
     <canvas id="waves" aria-hidden="true"></canvas>
     <div class="contact-in">
       <p class="mono muted-l" data-t="contact.eyebrow">Contact</p>
-      <h2 class="h2" data-t="contact.title">Ai o întrebare?</h2>
+      <h2 class="h2" data-t="contact.title">Hai să vorbim</h2>
+      <a class="contact-mail" href="mailto:daniel.vatamaniuc21@gmail.com">daniel.vatamaniuc21@gmail.com</a>
     </div>
     <form class="ask" id="ask">
-      <label class="sr" for="askInput" data-t="contact.placeholder">Scrie-ne orice</label>
+      <label class="sr" for="askInput" data-t="contact.placeholder">Scrie-mi un mesaj</label>
       <input id="askInput" type="text" autocomplete="off">
       <button type="submit" id="askSend" aria-label="Trimite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></button>
     </form>
@@ -203,18 +141,18 @@
 </main>
 
 <footer class="foot">
-  <div class="foot-row mono">
-    <span>© 2026 Danivata Studios</span>
-    <span><a href="politica-de-confidentialitate.html" data-legal="privacy" data-t="footer.privacy">Confidențialitate</a> · <a href="termeni.html" data-legal="terms" data-t="footer.terms">Termeni</a> · <a href="mailto:support.hourly.app@gmail.com" data-t="footer.support">Suport</a></span>
-    <span data-t="footer.made">Făcut cu grijă în Galați</span>
+  <div class="foot-row">
+    <span>© 2026 Danivata Studios · Daniel Vatamaniuc</span>
+    <span><a href="hourly/" data-t="footer.hourly">Hourly</a></span>
+    <span data-t="footer.made">Galați, România</span>
   </div>
-  <div class="giant foot-giant" aria-hidden="true">hourly</div>
+  <div class="giant foot-giant" aria-hidden="true">danivata</div>
 </footer>
 
-<script src="js/i18n.js?v=2329d274"></script>
+<script src="js/i18n.js?v=faa993af"></script>
 <script src="vendor/gsap.min.js?v=b2cff385"></script>
 <script src="vendor/ScrollTrigger.min.js?v=c07f2876"></script>
 <script src="vendor/lenis.min.js?v=434c0c01"></script>
-<script src="js/main.js?v=d3370731"></script>
+<script src="js/main.js?v=7f9ecda0"></script>
 </body>
 </html>
